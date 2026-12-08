@@ -82,6 +82,7 @@ describe("detectAgent", () => {
       ["codex", "CODEX_THREAD_ID", "thread-1"],
       ["auggie", "AUGMENT_AGENT", "1"],
       ["opencode", "OPENCODE", "1"],
+      ["pi", "PI_SESSION_ID", "00000000-0000-0000-0000-000000000000"],
       ["goose", "GOOSE_PROVIDER", "openai"],
       ["junie", "JUNIE_DATA", "/home/user/.local/share/junie"],
       ["junie", "JUNIE_SHIM_PATH", "/home/user/.local/bin/junie"],
@@ -124,16 +125,6 @@ describe("detectAgent", () => {
 
     it("does not detect devin when EDITOR does not match", () => {
       vi.stubEnv("EDITOR", "vim");
-      expect(detectAgent()).toEqual({});
-    });
-
-    it("detects pi via PATH containing .pi/agent/bin", () => {
-      vi.stubEnv("PATH", "/home/user/.pi/agent/bin:/usr/bin");
-      expect(detectAgent()).toEqual({ name: "pi" });
-    });
-
-    it("does not detect pi when PATH does not contain .pi/agent/bin", () => {
-      vi.stubEnv("PATH", "/usr/bin:/usr/local/bin");
       expect(detectAgent()).toEqual({});
     });
   });
