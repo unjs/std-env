@@ -82,6 +82,7 @@ describe("detectAgent", () => {
       ["codex", "CODEX_THREAD_ID", "thread-1"],
       ["auggie", "AUGMENT_AGENT", "1"],
       ["opencode", "OPENCODE", "1"],
+      ["pi", "PI_CODING_AGENT", "true"],
       ["pi", "PI_SESSION_ID", "00000000-0000-0000-0000-000000000000"],
       ["goose", "GOOSE_PROVIDER", "openai"],
       ["junie", "JUNIE_DATA", "/home/user/.local/share/junie"],
