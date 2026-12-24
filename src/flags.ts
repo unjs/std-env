@@ -46,8 +46,19 @@ export const isMacOS: boolean = /^darwin/i.test(platform);
 
 /** Detect if terminal color output is supported based on `NO_COLOR`, `FORCE_COLOR`, TTY, and CI environment */
 // `#__PURE__` IIFE so this (which references `isCI`) doesn't pin `providerInfo`. See AGENTS.md.
-export const isColorSupported: boolean = /* #__PURE__ */ (() =>
-  !env.NO_COLOR && (!!env.FORCE_COLOR || ((hasTTY || isWindows) && env.TERM !== "dumb") || isCI))();
+export const isColorSupported: boolean = /* #__PURE__ */ (() => {
+  // `NO_COLOR` disables color by its presence alone, even when set to an
+  // empty string: https://no-color.org/
+  if (env.NO_COLOR !== undefined) {
+    return false;
+  }
+  // `FORCE_COLOR=0` (or `false`) explicitly disables color instead of forcing it.
+  const forceColor = env.FORCE_COLOR;
+  if (forceColor === "0" || forceColor?.toLowerCase() === "false") {
+    return false;
+  }
+  return !!forceColor || ((hasTTY || isWindows) && env.TERM !== "dumb") || isCI;
+})();
 
 /** Node.js version string (e.g. `"20.11.0"`), or `null` if not running in Node.js */
 export const nodeVersion: string | null = (process.versions?.node || "").replace(/^v/, "") || null;
