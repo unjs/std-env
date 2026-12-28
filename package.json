@@ -33,7 +33,7 @@
     "obuild": "^0.4.40",
     "oxfmt": "^0.70.0",
     "oxlint": "^1.85.0",
-    "rollup": "^4.63.5",
+    "rollup": "^5.2.1",
     "terser": "^5.51.2",
     "typescript": "^6.0.3",
     "vitest": "^4.1.11"
